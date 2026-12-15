@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-466-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic4662",
+  "ontologySha256": "5b32fef53d41980a68923d218a271970109f4da26ae93bbcd4565e3d3ae12342",
+  "ontologyMetadataSha256": "ebd9652128e37504661d9ec8a6e7377acb6b7d10aed82e267f33898c3f068c04",
+  "sdkTreeSha256": "06822a2269019190de6cfc9bf11682e61efa36eb2eacc23260ecc668594451ab",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "978085712fd6cab35fb3502e57750671c79b4abb3c053fb0187094b711a5da08"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "c1f19dbe8022ec9df105cf662dfae47040194a8372a2b987de0751420e503d90"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "c12639b004303a972fb290fc42996d6d82c5dc9c6395de8df43f30eaaabe1a27"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchBulkShipment.ts",
+      "sha256": "dcc44febf14ff6e1eb5565c15a7ae5d94e51da28956818c498bfc99474205f27"
+    },
+    {
+      "path": "sdk/ontology/actions/intakeMetalOrder.ts",
+      "sha256": "8190b1d9b7d22f2d8d5202353c0d9128ea2d259c377cd271b6bfc39026f87220"
+    },
+    {
+      "path": "sdk/ontology/actions/screenCounterpartySanctions.ts",
+      "sha256": "22364295f7a119d8c02116b14482f28ada8c0243b75106f553932e2c2da090f8"
+    },
+    {
+      "path": "sdk/ontology/actions/settleInvoicePayment.ts",
+      "sha256": "f45191b2ff2f930226bc4f084e5b97e04fe220265329809362d12e81a88b46aa"
+    },
+    {
+      "path": "sdk/ontology/actions/updateGovernorPolicy.ts",
+      "sha256": "3183ee114b6491f7d15049b0679f5211bfa71809111e64f34e8ae2f14bfbe1a9"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyConflictMineralsProvenance.ts",
+      "sha256": "819e687401f732f96a8ceeced9862502a028d92de2e7a78361568470c29579e1"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "0691cf26192863fd0f42bb65792018cd475b9ec443a771a1592deec3a868f023"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "61f4fdb8e8a9ffa9ca611f30129dc22457b7e72b87ae09b64a7f39142be6de74"
+    },
+    {
+      "path": "sdk/ontology/objects/BulkDispatch.ts",
+      "sha256": "1d7de0215436eb00a076abaef4a416f1418dac4f236882527b507f5db306ec91"
+    },
+    {
+      "path": "sdk/ontology/objects/ConflictMineralsProvenance.ts",
+      "sha256": "cc29f1324a9eae60ea3d6ce25db1d771de7bb31089bffeda8bd380e804ac36c6"
+    },
+    {
+      "path": "sdk/ontology/objects/CounterpartyDiligence.ts",
+      "sha256": "0b74451c396d67719d1c897acc88fd4c2f831f4da7a4efa99e86a6b8ddeb9681"
+    },
+    {
+      "path": "sdk/ontology/objects/InvoiceSettlement.ts",
+      "sha256": "1555f70f874443eeaec699020a69e8eefeb0c4ea1dc67649ddf54483a5b9d23b"
+    },
+    {
+      "path": "sdk/ontology/objects/MetalOrder.ts",
+      "sha256": "9918d71abd4bbd71dcd95e93fe9fae904e114a9a4968cd32a2cba248a9e9418c"
+    },
+    {
+      "path": "sdk/ontology/objects/TradingGovernor.ts",
+      "sha256": "975375125e8470c864af4242772c8adf2078ba6534e81536970a91202c395c34"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

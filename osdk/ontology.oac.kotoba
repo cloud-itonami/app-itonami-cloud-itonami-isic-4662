@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-4662
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.metalwholesaleisic4662.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-4662")
+  (:iri-base "https://itonami.cloud/ns/metal-wholesale-isic-4662#")
+
+  (class :metal-wholesale-isic-4662/MetalOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:metal-wholesale-isic-4662/DomainGovernedArtifact])
+    (:primary-key :metal-wholesale-isic-4662/entityId)
+    (:required [:metal-wholesale-isic-4662/entityId :metal-wholesale-isic-4662/metalType :metal-wholesale-isic-4662/quantityTonnes :metal-wholesale-isic-4662/unitPriceUsd :metal-wholesale-isic-4662/orderDate :metal-wholesale-isic-4662/status])
+    (:invariant "An order must pass sanctions screening and conflict-minerals provenance verification before dispatch is permitted.")
+    (:meaning "governed-state-machine"))
+
+  (class :metal-wholesale-isic-4662/CounterpartyDiligence
+    (:extends [:kotoba/Resource])
+    (:implements [:metal-wholesale-isic-4662/DomainGovernedArtifact])
+    (:primary-key :metal-wholesale-isic-4662/entityId)
+    (:required [:metal-wholesale-isic-4662/entityId :metal-wholesale-isic-4662/counterpartyName :metal-wholesale-isic-4662/jurisdiction :metal-wholesale-isic-4662/sanctionsScreeningPassed :metal-wholesale-isic-4662/creditClearancePassed :metal-wholesale-isic-4662/diligenceDate])
+    (:invariant "No order may proceed to dispatch unless both sanctionsScreeningPassed and creditClearancePassed are true for the associated counterparty.")
+    (:meaning "regulatory-verification"))
+
+  (class :metal-wholesale-isic-4662/ConflictMineralsProvenance
+    (:extends [:kotoba/Resource])
+    (:implements [:metal-wholesale-isic-4662/DomainGovernedArtifact])
+    (:primary-key :metal-wholesale-isic-4662/entityId)
+    (:required [:metal-wholesale-isic-4662/entityId :metal-wholesale-isic-4662/mineralType :metal-wholesale-isic-4662/originCountry :metal-wholesale-isic-4662/chainOfCustodyVerified :metal-wholesale-isic-4662/responsibleSourcingCertified :metal-wholesale-isic-4662/verificationDate])
+    (:invariant "Chain-of-custody verification must be complete and responsible sourcing must be certified before any tin, tantalum, tungsten, or gold order")
+    (:meaning "provenance-enforcement"))
+
+  (class :metal-wholesale-isic-4662/BulkDispatch
+    (:extends [:kotoba/Resource])
+    (:implements [:metal-wholesale-isic-4662/DomainGovernedArtifact])
+    (:primary-key :metal-wholesale-isic-4662/entityId)
+    (:required [:metal-wholesale-isic-4662/entityId :metal-wholesale-isic-4662/dispatchDate :metal-wholesale-isic-4662/destinationFacility :metal-wholesale-isic-4662/transportMode :metal-wholesale-isic-4662/tonnesShipped :metal-wholesale-isic-4662/dispatchComplete])
+    (:invariant "An invoice may only be marked settled after the corresponding dispatch record shows dispatchComplete is true.")
+    (:meaning "financial-reconciliation"))
+
+  (class :metal-wholesale-isic-4662/InvoiceSettlement
+    (:extends [:kotoba/Resource])
+    (:implements [:metal-wholesale-isic-4662/DomainGovernedArtifact])
+    (:primary-key :metal-wholesale-isic-4662/entityId)
+    (:required [:metal-wholesale-isic-4662/entityId :metal-wholesale-isic-4662/invoiceNumber :metal-wholesale-isic-4662/totalAmountUsd :metal-wholesale-isic-4662/paymentDueDate :metal-wholesale-isic-4662/settled :metal-wholesale-isic-4662/settlementDate])
+    (:invariant "Governor policy updates must increment sanctionsListVersion and record lastPolicyUpdate timestamp; enforcement level cannot be downgraded wi")
+    (:meaning "regulatory-governance"))
+
+  (class :metal-wholesale-isic-4662/TradingGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:metal-wholesale-isic-4662/DomainGovernedArtifact])
+    (:primary-key :metal-wholesale-isic-4662/entityId)
+    (:required [:metal-wholesale-isic-4662/entityId :metal-wholesale-isic-4662/governorName :metal-wholesale-isic-4662/sanctionsListVersion :metal-wholesale-isic-4662/conflictMineralsPolicyActive :metal-wholesale-isic-4662/lastPolicyUpdate :metal-wholesale-isic-4662/enforcementLevel])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Governance entity that enforces regulatory, sanctions, and provenance rules across the metal wholesale lifecycle."))
+
+  (relation :metal-wholesale-isic-4662/orderHasDiligence
+    (:from :metal-wholesale-isic-4662/MetalOrder)
+    (:to :metal-wholesale-isic-4662/CounterpartyDiligence)
+    (:foreign-key :metal-wholesale-isic-4662/entityId))
+
+  (relation :metal-wholesale-isic-4662/orderHasProvenance
+    (:from :metal-wholesale-isic-4662/MetalOrder)
+    (:to :metal-wholesale-isic-4662/ConflictMineralsProvenance)
+    (:foreign-key :metal-wholesale-isic-4662/entityId))
+
+  (relation :metal-wholesale-isic-4662/orderDispatchedAs
+    (:from :metal-wholesale-isic-4662/MetalOrder)
+    (:to :metal-wholesale-isic-4662/BulkDispatch)
+    (:foreign-key :metal-wholesale-isic-4662/entityId))
+
+  (relation :metal-wholesale-isic-4662/dispatchSettledBy
+    (:from :metal-wholesale-isic-4662/BulkDispatch)
+    (:to :metal-wholesale-isic-4662/InvoiceSettlement)
+    (:foreign-key :metal-wholesale-isic-4662/entityId))
+
+  (relation :metal-wholesale-isic-4662/governorEnforcesOrder
+    (:from :metal-wholesale-isic-4662/TradingGovernor)
+    (:to :metal-wholesale-isic-4662/MetalOrder)
+    (:foreign-key :metal-wholesale-isic-4662/entityId))
+
+  (action :metal-wholesale-isic-4662/intake-metal-order
+    (:target :metal-wholesale-isic-4662/MetalOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new metal order record with initial status set to intake."))
+
+  (action :metal-wholesale-isic-4662/screen-counterparty-sanctions
+    (:target :metal-wholesale-isic-4662/CounterpartyDiligence)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run sanctions screening against a counterparty and update screening result."))
+
+  (action :metal-wholesale-isic-4662/verify-conflict-minerals-provenance
+    (:target :metal-wholesale-isic-4662/ConflictMineralsProvenance)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Execute chain-of-custody verification for a conflict minerals sourcing record."))
+
+  (action :metal-wholesale-isic-4662/dispatch-bulk-shipment
+    (:target :metal-wholesale-isic-4662/BulkDispatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create and confirm a bulk metal or ore dispatch record."))
+
+  (action :metal-wholesale-isic-4662/settle-invoice-payment
+    (:target :metal-wholesale-isic-4662/InvoiceSettlement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record payment receipt and mark the invoice as settled."))
+
+  (action :metal-wholesale-isic-4662/update-governor-policy
+    (:target :metal-wholesale-isic-4662/TradingGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update the active governor policy set including sanctions list version and enforcement level."))
+
+)
