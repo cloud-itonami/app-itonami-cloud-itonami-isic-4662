@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MetalOrder } from './MetalOrder.js';
+import type { Isic4662SchemeEntry } from './Isic4662SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ConflictMineralsProvenance {
+export namespace Isic4662Receipt {
   export type PropertyKeys =
-    | 'chainOfCustodyVerified'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'mineralType'
-    | 'originCountry'
-    | 'responsibleSourcingCertified'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verificationDate';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly order: $SingleLinkAccessor<MetalOrder>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4662SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ChainOfCustodyVerified'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly chainOfCustodyVerified: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace ConflictMineralsProvenance {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,21 +70,39 @@ export namespace ConflictMineralsProvenance {
     /**
      *   property status: active
      *
-     *   display name: 'MineralType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly mineralType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OriginCountry'
+     *   display name: 'ReceiptId'
      */
-    readonly originCountry: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ResponsibleSourcingCertified'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly responsibleSourcingCertified: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,41 +118,41 @@ export namespace ConflictMineralsProvenance {
     /**
      *   property status: active
      *
-     *   display name: 'VerificationDate'
+     *   display name: 'VerifiedAt'
      */
-    readonly verificationDate: $PropType['timestamp'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ConflictMineralsProvenance, ConflictMineralsProvenance.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4662Receipt, Isic4662Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ConflictMineralsProvenance.Props = keyof ConflictMineralsProvenance.Props,
-  > = $Osdk.Instance<ConflictMineralsProvenance, OPTIONS, K>;
+    K extends keyof Isic4662Receipt.Props = keyof Isic4662Receipt.Props,
+  > = $Osdk.Instance<Isic4662Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ConflictMineralsProvenance.Props = keyof ConflictMineralsProvenance.Props,
+    K extends keyof Isic4662Receipt.Props = keyof Isic4662Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ConflictMineralsProvenance extends $ObjectTypeDefinition {
+export interface Isic4662Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ConflictMineralsProvenance';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4662Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ConflictMineralsProvenance.ObjectSet;
-    props: ConflictMineralsProvenance.Props;
-    linksType: ConflictMineralsProvenance.Links;
-    strictProps: ConflictMineralsProvenance.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ConflictMineralsProvenance';
-    description: 'Chain-of-custody provenance verification for conflict minerals (tin, tantalum, tungsten, gold) sourcing compliance.';
-    displayName: 'Conflict Minerals Provenance Record';
+    objectSet: Isic4662Receipt.ObjectSet;
+    props: Isic4662Receipt.Props;
+    linksType: Isic4662Receipt.Links;
+    strictProps: Isic4662Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4662Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4662.';
+    displayName: 'ISIC-4662 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface ConflictMineralsProvenance extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      order: $ObjectMetadata.Link<MetalOrder, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic4662SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ChainOfCustodyVerified'
+       *   display name: 'CanonicalTargetId'
        */
-      chainOfCustodyVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface ConflictMineralsProvenance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,21 +205,39 @@ export interface ConflictMineralsProvenance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MineralType'
+       *   display name: 'OntologyVerificationState'
        */
-      mineralType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OriginCountry'
+       *   display name: 'ReceiptId'
        */
-      originCountry: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResponsibleSourcingCertified'
+       *   display name: 'RepositoryAnchorId'
        */
-      responsibleSourcingCertified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,25 +253,25 @@ export interface ConflictMineralsProvenance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerificationDate'
+       *   display name: 'VerifiedAt'
        */
-      verificationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ConflictMineralsProvenance';
+    rid: 'ri.Isic4662Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ConflictMineralsProvenance = {
+export const Isic4662Receipt = {
   type: 'object',
-  apiName: 'ConflictMineralsProvenance',
+  apiName: 'Isic4662Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ConflictMineralsProvenance',
+    rid: 'ri.Isic4662Receipt',
   },
-} satisfies ConflictMineralsProvenance & { internalDoNotUseMetadata: { rid: string } } as ConflictMineralsProvenance;
+} satisfies Isic4662Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4662Receipt;
