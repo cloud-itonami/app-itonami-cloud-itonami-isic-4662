@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CounterpartyDiligence } from './CounterpartyDiligence.js';
-import type { ConflictMineralsProvenance } from './ConflictMineralsProvenance.js';
-import type { BulkDispatch } from './BulkDispatch.js';
-import type { TradingGovernor } from './TradingGovernor.js';
+import type { Isic4662ConceptNode } from './Isic4662ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,29 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MetalOrder {
+export namespace Isic4662CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'metalType'
-    | 'orderDate'
-    | 'quantityTonnes'
-    | 'status'
-    | 'unitPriceUsd'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly diligenceRecords: CounterpartyDiligence.ObjectSet;
-    readonly dispatchRecords: BulkDispatch.ObjectSet;
-    readonly governor: $SingleLinkAccessor<TradingGovernor>;
-    readonly provenanceRecords: ConflictMineralsProvenance.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic4662ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +58,15 @@ export namespace MetalOrder {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,33 +82,33 @@ export namespace MetalOrder {
     /**
      *   property status: active
      *
-     *   display name: 'MetalType'
+     *   display name: 'MappingRelation'
      */
-    readonly metalType: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrderDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly orderDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QuantityTonnes'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly quantityTonnes: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'TargetConceptCode'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitPriceUsd'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly unitPriceUsd: $PropType['double'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,35 +124,35 @@ export namespace MetalOrder {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MetalOrder, MetalOrder.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4662CrosswalkEdge, Isic4662CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MetalOrder.Props = keyof MetalOrder.Props,
-  > = $Osdk.Instance<MetalOrder, OPTIONS, K>;
+    K extends keyof Isic4662CrosswalkEdge.Props = keyof Isic4662CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic4662CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MetalOrder.Props = keyof MetalOrder.Props,
+    K extends keyof Isic4662CrosswalkEdge.Props = keyof Isic4662CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MetalOrder extends $ObjectTypeDefinition {
+export interface Isic4662CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MetalOrder';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4662CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MetalOrder.ObjectSet;
-    props: MetalOrder.Props;
-    linksType: MetalOrder.Links;
-    strictProps: MetalOrder.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'MetalOrder';
-    description: 'A purchase or sales order for bulk base or precious metals and metal ores.';
-    displayName: 'Metal Order';
+    objectSet: Isic4662CrosswalkEdge.ObjectSet;
+    props: Isic4662CrosswalkEdge.Props;
+    linksType: Isic4662CrosswalkEdge.Links;
+    strictProps: Isic4662CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic4662CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-4662 concepts to external registries.';
+    displayName: 'ISIC-4662 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -152,21 +160,30 @@ export interface MetalOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      diligenceRecords: $ObjectMetadata.Link<CounterpartyDiligence, true>;
-      dispatchRecords: $ObjectMetadata.Link<BulkDispatch, true>;
-      governor: $ObjectMetadata.Link<TradingGovernor, false>;
-      provenanceRecords: $ObjectMetadata.Link<ConflictMineralsProvenance, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic4662ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,15 +193,15 @@ export interface MetalOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,33 +217,33 @@ export interface MetalOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MetalType'
+       *   display name: 'MappingRelation'
        */
-      metalType: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderDate'
+       *   display name: 'OntologyVerificationState'
        */
-      orderDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QuantityTonnes'
+       *   display name: 'RepositoryAnchorId'
        */
-      quantityTonnes: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'TargetConceptCode'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitPriceUsd'
+       *   display name: 'TargetSchemeCode'
        */
-      unitPriceUsd: $PropertyDef<'double', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,21 +257,21 @@ export interface MetalOrder extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.MetalOrder';
+    rid: 'ri.Isic4662CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MetalOrder = {
+export const Isic4662CrosswalkEdge = {
   type: 'object',
-  apiName: 'MetalOrder',
+  apiName: 'Isic4662CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MetalOrder',
+    rid: 'ri.Isic4662CrosswalkEdge',
   },
-} satisfies MetalOrder & { internalDoNotUseMetadata: { rid: string } } as MetalOrder;
+} satisfies Isic4662CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic4662CrosswalkEdge;

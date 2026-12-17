@@ -1,23 +1,16 @@
-export {
-  dispatchBulkShipment,
-  intakeMetalOrder,
-  screenCounterpartySanctions,
-  settleInvoicePayment,
-  updateGovernorPolicy,
-  verifyConflictMineralsProvenance,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  BulkDispatch,
-  ConflictMineralsProvenance,
-  CounterpartyDiligence,
-  InvoiceSettlement,
-  MetalOrder,
-  TradingGovernor,
+  RepositoryAnchor,
+  Isic4662ConceptNode,
+  Isic4662CrosswalkEdge,
+  Isic4662Receipt,
+  Isic4662SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
